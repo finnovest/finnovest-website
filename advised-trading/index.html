@@ -3701,6 +3701,24 @@ html body .ox .tx-a{text-align:right}
 #vh .vh-pgt{margin:6px 0 2px;font-size:10.5px;color:rgba(255,255,255,.6);opacity:0;transition:opacity .4s}
 #vh .vh-rows .vh-o.in ~ .vh-pgt{opacity:1}
 </style>
+<style id="rationale-hero-2026-12-14">
+#vh .vh-msg.old:has(.vh-rows-in){opacity:0!important;transition:opacity .5s ease}
+#vh .vh-rows-in{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14);gap:2px}
+#vh .vh-rows-in .vh-pv{margin:0 0 3px;padding:6px 10px}
+#vh .vh-rows-in .vh-pgt{margin:3px 0 1px}
+#vh .vh-ratlink{position:relative;display:inline-block;white-space:nowrap;margin-left:5px;font-weight:600;color:var(--vh-accent);transform-origin:0% 50%}
+#vh .vh-ratlink .vh-rring{top:-4px!important;bottom:-4px;left:-5px;right:-7px;height:auto!important;border-radius:7px!important;transform-origin:0 50%;animation-name:vh-rlring!important}
+@keyframes vh-rlring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.12,1.6)}}
+@media (max-width: 900px) {
+  #vh .vh-msg > .vh-meta, #vh .vh-bub .vh-hi, #vh .vh-bub .vh-lbl, #vh .vh-bub .vh-rat { max-height: 60px; transition: max-height .5s ease, opacity .35s ease, margin .5s ease, padding .5s ease; }
+  #vh .vh-msg:has(.vh-rows-in) > .vh-meta, #vh .vh-bub:has(.vh-rows-in) .vh-hi, #vh .vh-bub:has(.vh-rows-in) .vh-lbl, #vh .vh-bub:has(.vh-rows-in) .vh-rat { max-height: 0 !important; opacity: 0; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; overflow: hidden; }
+  #vh .vh-rows-in { margin-top: 4px; padding-top: 5px; }
+}
+@media (max-width: 760px) {
+  html body #at-overview .at-tile-photo .atp-bub { bottom: -72px !important; }
+  html body #at-overview .at-tile-photo { margin-bottom: 84px !important; overflow: visible !important; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#app">Skip to main content</a>
@@ -4946,13 +4964,13 @@ html.h2-sm #at-overview .ox-h2{font-size:38px!important;line-height:1.12!importa
   var STORIES = [
     { name: 'Daniel', video: 0, start: 0, rate: 0.9, phone: [0.45, 0.78], dx: 0.13,
       vf: 'saturate(1.15) contrast(1.08) hue-rotate(-10deg) brightness(0.92)', amt: 0.38, mood: '#00A37A', accent: '#B8F55A', tile: '#E9F4DC',
-      orders: [['Sell', 'Israeli index fund', 4000], ['Sell', 'Israeli tech shares', 2000], ['Buy', 'Global tech ETF', 4500], ['Buy', 'Semiconductor ETF', 1500]] },
+      why: 'Your portfolio is mostly Israeli, with little global technology.', orders: [['Sell', 'Israeli index fund', 4000], ['Sell', 'Israeli tech shares', 2000], ['Buy', 'Global tech ETF', 4500], ['Buy', 'Semiconductor ETF', 1500]] },
     { name: 'Michael', video: 1, start: 5, rate: 1, phone: [0.515, 0.75], dx: 0.11,
       vf: 'sepia(0.3) saturate(1.2) brightness(0.95)', amt: 0.32, mood: '#D9822B', accent: '#FFC27A', tile: '#FBE6CF',
-      orders: [['Sell', 'Israeli bank shares', 9000], ['Buy', 'Global tech ETF', 10000], ['Buy', 'S&P 500 index fund', 4000]] },
+      why: 'Your portfolio leans on Israeli banks, with little technology.', orders: [['Sell', 'Israeli bank shares', 9000], ['Buy', 'Global tech ETF', 10000], ['Buy', 'S&P 500 index fund', 4000]] },
     { name: 'Sara', video: 2, start: 0, rate: 0.65, phone: [0.41, 0.71], track: [[0, 0.38, 0.73], [3, 0.405, 0.71], [5, 0.415, 0.70], [8, 0.45, 0.68]], dx: 0.12, threadAs: 'Daniel',
       vf: 'saturate(0.7) contrast(0.95) brightness(0.96)', amt: 0.4, mood: '#7B5BB0', accent: '#D7C4F7', tile: '#DDD0EA',
-      orders: [['Sell', 'Government bond fund', 5000], ['Buy', 'Global tech ETF', 2000], ['Buy', 'Global dividend fund', 3000]] }
+      why: 'Your portfolio leans on bonds and holds little technology.', orders: [['Sell', 'Government bond fund', 5000], ['Buy', 'Global tech ETF', 2000], ['Buy', 'Global dividend fund', 3000]] }
   ];
   var ELIG = 13452, EXEC = [2287, 4574, 6861];
   var vids = [0, 1, 2, 3].map(function (i) { return $('vh-v' + i); });
@@ -5103,7 +5121,7 @@ html.h2-sm #at-overview .ox-h2{font-size:38px!important;line-height:1.12!importa
     await countUp($('vh-bund'), ELIG, 1400);
     $('vh-status').classList.add('done'); $('vh-stat').textContent = 'Sent to 13,452 investors';
     burst(c);
-    await wait(1800, g);
+    await wait(800, g);
     var cr = c.getBoundingClientRect(), pr = pin.getBoundingClientRect();
     var dx = (pr.left + pr.width / 2) - (cr.left + cr.width / 2), dy = (pr.top + pr.height / 2) - (cr.top + cr.height / 2), s = Math.min(pr.width / cr.width, 1);
     var T = 'translate(' + dx + 'px, ' + dy + 'px) scale(' + s + ')';
@@ -5113,7 +5131,7 @@ html.h2-sm #at-overview .ox-h2{font-size:38px!important;line-height:1.12!importa
     hero.classList.remove('sending'); pin.classList.add('on');
     await wait(450, g);
     c.style.visibility = 'hidden'; c.classList.remove('on');
-    await wait(700, g);
+    await wait(100, g);
     c.getAnimations().forEach(function (a) { a.cancel(); }); c.style.visibility = '';
   }
 
@@ -5131,13 +5149,25 @@ html.h2-sm #at-overview .ox-h2{font-size:38px!important;line-height:1.12!importa
     await wait(550, g);
 
     // 1. greeting and the recommendation in one bubble
-    push('<div class="vh-meta"><span class="vh-ic"></span><b>Your trading app</b> · now</div><div class="vh-glass vh-bub"><div class="vh-hi">Hi <span>' + s.name + '</span>,</div><div class="vh-lbl">a new recommendation is ready</div><div class="vh-ttl">Increase exposure to global technology</div><div class="vh-rat">Your portfolio leans on bonds and holds little technology.</div><div class="vh-why">Read full rationale<i></i></div></div>', 'pop');
-    await wait(2100, g);
+    push('<div class="vh-meta"><span class="vh-ic"></span><b>Your trading app</b> · now</div><div class="vh-glass vh-bub"><div class="vh-hi">Hi <span>' + s.name + '</span>,</div><div class="vh-lbl">a new recommendation is ready</div><div class="vh-ttl">Increase exposure to global technology</div><div class="vh-rat">' + s.why + ' <span class="vh-ratlink">Read full rationale&nbsp;&rsaquo;</span></div></div>', 'pop');
+    /* 14 Dec 2026: "Read full rationale" gets the Trade all treatment and a tap */
+    var lk = $('vh-thread').lastElementChild.querySelector('.vh-ratlink');
+    await wait(900, g);
+    var rr = document.createElement('span'); rr.className = 'vh-ring vh-rring'; lk.appendChild(rr);
+    $('vh-pin').classList.add('quiet'); $('vh-cast').classList.add('spot');
+    lk.animate([{ transform: 'none' }, { transform: 'scale(1.1)' }], { duration: 700, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' });
+    await wait(900, g);
+    lk.animate([{ transform: 'scale(1.1)' }, { transform: 'scale(0.97)' }, { transform: 'scale(1.1)' }], { duration: 320, easing: 'ease-out' });
+    await wait(450, g);
+    lk.animate([{ transform: 'scale(1.1)' }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    await wait(620, g);
+    rr.remove(); lk.getAnimations().forEach(function (a) { a.cancel(); }); $('vh-cast').classList.remove('spot'); $('vh-pin').classList.remove('quiet');
+    await wait(400, g);
 
     // 2. their own bundle
     var row = function (o) { return '<div class="vh-o ' + o[0].toLowerCase() + '" data-s="queued"><span class="side">' + o[0] + '</span><span class="inst">' + o[1] + '</span><span class="amt">' + fmt(o[2]) + '</span><span class="st"></span></div>'; };
     var sells = s.orders.filter(function (o) { return o[0] === 'Sell'; }), buys = s.orders.filter(function (o) { return o[0] === 'Buy'; });
-    var b = push('<div class="vh-meta"><span class="vh-av">F</span><b>Your orders, ' + s.name + '</b> · personalized</div><div class="vh-glass vh-bub"><div class="vh-rows"><div class="vh-pv">Preview portfolio changes<i>&rsaquo;</i></div>' + sells.map(row).join('') + '<div class="vh-pgt">Proceeds go to</div>' + buys.map(row).join('') + '</div></div>');
+    var b = $('vh-thread').lastElementChild.querySelector('.vh-bub'); b.insertAdjacentHTML('beforeend', '<div class="vh-rows vh-rows-in"><div class="vh-pv">Preview portfolio changes<i>&rsaquo;</i></div>' + sells.map(row).join('') + '<div class="vh-pgt">Proceeds go to</div>' + buys.map(row).join('') + '</div>');
     var rows = Array.prototype.slice.call(b.querySelectorAll('.vh-o'));
     for (var r = 0; r < rows.length; r++) { await wait(150, g); rows[r].classList.add('in'); }
     await wait(900, g);
