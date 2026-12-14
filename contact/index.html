@@ -3687,6 +3687,20 @@ html body .ox .tx-a{text-align:right}
 <style id="case-anchors-2026-11-30">#cases .cs-band[id]{scroll-margin-top:80px}</style>
 <style id="os-menu-head-links-2026-12-01">html body .mm-osx a.mm-eb{cursor:pointer;text-decoration:none}@media(hover:hover){html body .mm-osx a.mm-eb:hover{color:#087054}}</style>
 <style id="nav-open-mark-2026-12-02">@media(min-width:981px){.nav-links:has(.dd:not(.shut):is(:hover,:focus-within,.open)) a.nav-q.on::after,.nav-links:has(.dd:not(.shut):is(:hover,:focus-within,.open)) .dd.on:not(:hover,:focus-within,.open)>.dd-t::after{display:none!important}.nav-links .dd:not(.shut):is(:hover,:focus-within,.open)>.dd-t::after{content:'';position:absolute;left:0;right:17px;bottom:-4px;height:2px;border-radius:2px;background:var(--mint)}}</style>
+<style id="rationale-2026-12-14">
+.rm-why{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#3F4E4C;font-weight:400}
+.rm-more{cursor:default;white-space:nowrap;font-size:12px;font-weight:600;color:#087054}
+.rm-pv{margin:10px 0 4px;background:#F4F8F5;border-radius:6px;padding:8px 10px}
+.rm-pvh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500;color:#07282A}
+.rm-pvh span{font-size:17px;line-height:1;font-weight:600;color:#087054}
+.rm-lab{margin:10px 0 0;font-size:11px;color:#536767}
+#vh .vh-rat{margin:8px 0 2px;padding:1px 0 1px 10px;border-left:2px solid var(--vh-accent);font-size:12.5px;line-height:1.4;color:#fff;max-width:260px}
+#vh .vh-pv{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;margin:0 0 6px;border-radius:6px;background:rgba(255,255,255,.08);font-size:11.5px;font-weight:500;color:#fff;opacity:0;transition:opacity .4s}
+#vh .vh-pv i{font-style:normal;font-size:16px;line-height:1;font-weight:600;color:#2EE59D}
+#vh .vh-rows:has(.vh-o.in) .vh-pv{opacity:1}
+#vh .vh-pgt{margin:6px 0 2px;font-size:10.5px;color:rgba(255,255,255,.6);opacity:0;transition:opacity .4s}
+#vh .vh-rows .vh-o.in ~ .vh-pgt{opacity:1}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#app">Skip to main content</a>
@@ -5062,13 +5076,13 @@ html.h2-sm #at-overview .ox-h2{font-size:38px!important;line-height:1.12!importa
     await wait(550, g);
 
     // 1. greeting and the recommendation in one bubble
-    push('<div class="vh-meta"><span class="vh-ic"></span><b>Your trading app</b> · now</div><div class="vh-glass vh-bub"><div class="vh-hi">Hi <span>' + s.name + '</span>,</div><div class="vh-lbl">a new recommendation is ready</div><div class="vh-ttl">Increase exposure to global technology</div><div class="vh-why">Read reasoning<i></i></div></div>', 'pop');
+    push('<div class="vh-meta"><span class="vh-ic"></span><b>Your trading app</b> · now</div><div class="vh-glass vh-bub"><div class="vh-hi">Hi <span>' + s.name + '</span>,</div><div class="vh-lbl">a new recommendation is ready</div><div class="vh-ttl">Increase exposure to global technology</div><div class="vh-rat">Your portfolio leans on bonds and holds little technology.</div><div class="vh-why">Read full rationale<i></i></div></div>', 'pop');
     await wait(2100, g);
 
     // 2. their own bundle
     var row = function (o) { return '<div class="vh-o ' + o[0].toLowerCase() + '" data-s="queued"><span class="side">' + o[0] + '</span><span class="inst">' + o[1] + '</span><span class="amt">' + fmt(o[2]) + '</span><span class="st"></span></div>'; };
     var sells = s.orders.filter(function (o) { return o[0] === 'Sell'; }), buys = s.orders.filter(function (o) { return o[0] === 'Buy'; });
-    var b = push('<div class="vh-meta"><span class="vh-av">F</span><b>Your orders, ' + s.name + '</b> · personalized</div><div class="vh-glass vh-bub"><div class="vh-rows">' + sells.map(row).join('') + buys.map(row).join('') + '</div></div>');
+    var b = push('<div class="vh-meta"><span class="vh-av">F</span><b>Your orders, ' + s.name + '</b> · personalized</div><div class="vh-glass vh-bub"><div class="vh-rows"><div class="vh-pv">Preview portfolio changes<i>&rsaquo;</i></div>' + sells.map(row).join('') + '<div class="vh-pgt">Proceeds go to</div>' + buys.map(row).join('') + '</div></div>');
     var rows = Array.prototype.slice.call(b.querySelectorAll('.vh-o'));
     for (var r = 0; r < rows.length; r++) { await wait(150, g); rows[r].classList.add('in'); }
     await wait(900, g);
