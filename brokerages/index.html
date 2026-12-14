@@ -3719,6 +3719,9 @@ html body .ox .tx-a{text-align:right}
   html body #at-overview .at-tile-photo { margin-bottom: 84px !important; overflow: visible !important; }
 }
 </style>
+<style id="dashboard-labels-2026-12-14">
+@media (max-width: 760px) { html body #at-overview .dc-stats span { min-height: 2.8em; line-height: 1.4; } }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#app">Skip to main content</a>
@@ -5904,6 +5907,7 @@ html.h2-sm #at-overview .ox-h2{font-size:38px!important;line-height:1.12!importa
   function execTo(target) { var from = execNow, t0 = performance.now(); execNow = target; (function f() { var k = Math.min(1, (performance.now() - t0) / 1200), e = 1 - Math.pow(1 - k, 3); showExec(from + (target - from) * e); if (k < 1) setTimeout(f, 30); })(); }
   function countUp(el, to, ms) { return new Promise(function (res) { var t0 = performance.now(); (function f() { var k = Math.min(1, Math.max(0, (performance.now() - t0) / ms)), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e).toLocaleString('en-US'); if (k < 1) setTimeout(f, 30); else res(); })(); }); }
 
+  var afterSend = false;
   async function sender(g) {
     var c = $('vh-console'), pin = $('vh-pin');
     c.getAnimations().forEach(function (a) { a.cancel(); });
@@ -5921,32 +5925,37 @@ html.h2-sm #at-overview .ox-h2{font-size:38px!important;line-height:1.12!importa
     await countUp($('vh-bund'), ELIG, 1400);
     $('vh-status').classList.add('done'); $('vh-stat').textContent = 'Sent to 13,452 investors';
     burst(c);
-    await wait(800, g);
+    await wait(500, g);
     var cr = c.getBoundingClientRect(), pr = pin.getBoundingClientRect();
     var dx = (pr.left + pr.width / 2) - (cr.left + cr.width / 2), dy = (pr.top + pr.height / 2) - (cr.top + cr.height / 2), s = Math.min(pr.width / cr.width, 1);
     var T = 'translate(' + dx + 'px, ' + dy + 'px) scale(' + s + ')';
     c.animate([{ transform: 'none', opacity: 1, '--vh-cb': 'rgba(46,229,157,0.7)' }, { '--vh-cb': 'rgba(255,255,255,0.22)', offset: 0.45 }, { transform: T, opacity: 1, offset: 0.78 }, { transform: T, opacity: 0, '--vh-cb': 'rgba(255,255,255,0.22)' }], { duration: 1100, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
     $('vh-cast').classList.remove('spot');
-    await wait(700, g);
-    hero.classList.remove('sending'); pin.classList.add('on');
-    await wait(450, g);
-    c.style.visibility = 'hidden'; c.classList.remove('on');
-    await wait(100, g);
-    c.getAnimations().forEach(function (a) { a.cancel(); }); c.style.visibility = '';
+    /* the console finishes its flight while the first investor already comes in (14 Dec 2026) */
+    (async function () { try {
+      await wait(700, g);
+      hero.classList.remove('sending'); pin.classList.add('on');
+      await wait(450, g);
+      c.style.visibility = 'hidden'; c.classList.remove('on');
+      await wait(100, g);
+      c.getAnimations().forEach(function (a) { a.cancel(); }); c.style.visibility = '';
+    } catch (e) { if (e !== STOP) console.error(e); } })();
+    afterSend = true;
+    await wait(250, g);
   }
 
   async function story(i, g) {
-    var s = STORIES[i]; current = i;
+    var s = STORIES[i]; current = i; var quick = afterSend; afterSend = false;
     setVar('--vh-mood', s.mood);
     restart($('vh-wipe'), 'go');
     $('vh-layer').classList.remove('on');
-    await wait(420, g);
+    await wait(quick ? 250 : 420, g);
     $('vh-thread').innerHTML = ''; hero.querySelectorAll('.vh-float').forEach(function (e) { e.remove(); }); $('vh-pin').classList.remove('quiet');
     showVideo(s.video, s);
     setVar('--vh-accent', s.accent); setVar('--vh-amt', s.amt); setVar('--vh-tile', s.tile);
-    await wait(550, g);
+    await wait(quick ? 350 : 550, g);
     placeLayer(s); $('vh-layer').classList.add('on');
-    await wait(550, g);
+    await wait(quick ? 350 : 550, g);
 
     // 1. greeting and the recommendation in one bubble
     push('<div class="vh-meta"><span class="vh-ic"></span><b>Your trading app</b> · now</div><div class="vh-glass vh-bub"><div class="vh-hi">Hi <span>' + s.name + '</span>,</div><div class="vh-lbl">a new recommendation is ready</div><div class="vh-ttl">Increase exposure to global technology</div><div class="vh-rat">' + s.why + ' <span class="vh-ratlink">Read full rationale&nbsp;&rsaquo;</span></div></div>', 'pop');
