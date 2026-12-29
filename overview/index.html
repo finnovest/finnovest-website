@@ -128,16 +128,16 @@ function reset(){how.classList.remove('done');N.forEach(function(e){e.textConten
 T.forEach(function(t){t.classList.remove('open','run','win');t.querySelector('.lb').textContent='Trade-All';t.getAnimations({subtree:true}).forEach(function(a){if(!(window.CSSTransition&&a instanceof CSSTransition))a.cancel()})})}
 async function tile(t,i,g){var nt=t.querySelector('.nt'),a=rec.getBoundingClientRect(),b=nt.getBoundingClientRect();
 var dx=a.left+a.width/2-b.left-b.width/2,dy=Math.max(-420,a.top+a.height/2-b.top-b.height/2),E='cubic-bezier(.45,0,.15,1)';
-await nt.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.8)',opacity:0},{transform:'translate('+dx+'px,'+dy+'px) scale(1)',opacity:1,offset:.18,easing:E},{transform:'none',opacity:1}],{duration:1500,delay:i*170,fill:'both'}).finished.catch(function(){});if(g!==gen)return;
-await wait(900);if(g!==gen)return;nt.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'});t.classList.add('open');
-await wait(3000);if(g!==gen)return;var c=t.querySelector('.cta'),l=t.querySelector('.lb'),sell=t.dataset.s==='1';
+await nt.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.8)',opacity:0},{transform:'translate('+dx+'px,'+dy+'px) scale(1)',opacity:1,offset:.18,easing:E},{transform:'none',opacity:1}],{duration:750,delay:i*90,fill:'both'}).finished.catch(function(){});if(g!==gen)return;
+await wait(450);if(g!==gen)return;nt.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'});t.classList.add('open');
+await wait(1400);if(g!==gen)return;var c=t.querySelector('.cta'),l=t.querySelector('.lb'),sell=t.dataset.s==='1';
 c.animate([{scale:1},{scale:.95},{scale:1}],{duration:280});await wait(260);if(g!==gen)return;t.classList.add('run');
-t.querySelector('.fi').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:2100,fill:'forwards'});
-var L=sell?['Selling','Buying','Documenting']:['Buying','Documenting'];for(var j=0;j<L.length;j++){l.textContent=L[j];await wait(2100/L.length);if(g!==gen)return}t.classList.add('win')}
+t.querySelector('.fi').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:1100,fill:'forwards'});
+var L=sell?['Selling','Buying','Documenting']:['Buying','Documenting'];for(var j=0;j<L.length;j++){l.textContent=L[j];await wait(1100/L.length);if(g!==gen)return}t.classList.add('win')}
 async function until(fn,g){while(g===gen&&!fn())await wait(120)}
-async function play(){var g=++gen;on=true;reset();await wait(350);if(g!==gen)return;
-up(N[0],900,g);await wait(350);up(N[1],900,g);await wait(350);await up(N[2],900,g);if(g!==gen)return;how.classList.add('done');await wait(450);await until(function(){return seenI},g);if(g!==gen)return;
-P.forEach(function(p,i){p.style.transition='stroke-dashoffset .9s '+i*.12+'s ease';p.style.strokeDashoffset=0});
+async function play(){var g=++gen;on=true;reset();await wait(150);if(g!==gen)return;
+up(N[0],900,g);await wait(350);up(N[1],900,g);await wait(350);await up(N[2],900,g);if(g!==gen)return;how.classList.add("done");await wait(100);await until(function(){return seenI},g);if(g!==gen)return;
+P.forEach(function(p,i){p.style.transition='stroke-dashoffset .5s '+i*.12+'s ease';p.style.strokeDashoffset=0});
 await Promise.all(T.map(function(t,i){return tile(t,i,g)}));if(g!==gen)return;await wait(5000);if(g===gen&&(seenA||seenI))play()}
 reset();
 new IntersectionObserver(function(e){e=e[e.length-1];seenA=e.isIntersecting;if(e.intersectionRatio>=.6&&!on)play();chk()},{threshold:[0,.6]}).observe(rec);
